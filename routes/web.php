@@ -1,7 +1,16 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\RecipeController;
+use App\Http\Controllers\ScheduleController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+
+
+Route::get('/', [DashboardController::class, 'index'])->name('home');
+
+// Recipes
+Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes.index');
+
+// Schedules
+Route::get('/schedules', [ScheduleController::class, 'index'])->name('schedules.index');
