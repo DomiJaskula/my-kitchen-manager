@@ -5,13 +5,14 @@
                 <!-- Logo -->
                 <a href="{{ route('home') }}">
                     <div class="ml-2 lg:ml-0 shrink-0 text-xl font-bold text-white">
-                        Recipes Manager
+                        MY KITCHEN
                     </div>
                 </a>
             </div>
 
             <div class="hidden lg:flex items-center space-x-4">
                 <x-navlink href="{{ route('home') }}" :active="request()->routeIs('home')">Home</x-navlink>
+                <x-navlink href="{{ route('fridge.index') }}" :active="request()->routeIs('fridge.index')">My Fridge</x-navlink>
                 <x-navlink href="{{ route('recipes.index') }}" :active="request()->routeIs('recipes.index')">Recipes</x-navlink>
                 <x-navlink href="{{ route('schedules.index') }}" :active="request()->routeIs('schedules.index')">Schedule</x-navlink>
             </div>
