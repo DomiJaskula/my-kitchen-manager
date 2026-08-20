@@ -1,4 +1,4 @@
-<nav class="bg-gray-800 shadow-sm rounded-md w-full mb-48">
+<nav class="bg-gray-800 shadow-sm rounded-md w-full mb-24">
     <div class="mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex h-16 justify-between items-center">
             <div class="flex items-center">
