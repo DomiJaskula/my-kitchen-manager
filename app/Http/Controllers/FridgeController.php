@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\FridgeItem;
 use Illuminate\Http\Request;
 
 class FridgeController extends Controller
@@ -19,7 +20,7 @@ class FridgeController extends Controller
      */
     public function create()
     {
-        //
+        return view('fridge.create');
     }
 
     /**
@@ -27,7 +28,16 @@ class FridgeController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'category' => ['required', 'string', 'max:255'],
+            'quantity' => ['required', 'integer', 'min:1'],
+            'expiration_date' => ['required', 'date'],
+        ]);
+
+        FridgeItem::create($validated);
+
+        return redirect()->route('fridge.index')->with('success', 'Item added to your fridge.');
     }
 
     /**

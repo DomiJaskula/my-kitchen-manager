@@ -13,6 +13,8 @@ Route::get('/', [DashboardController::class, 'index'])->name('home');
 
 // Fridge
 Route::get('/fridge', [FridgeController::class, 'index'])->name('fridge.index');
+Route::get('/fridge/create', [FridgeController::class, 'create'])->name('fridge.create');
+Route::post('/fridge', [FridgeController::class, 'store'])->name('fridge.store');
 
 // Recipes
 Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes.index');
