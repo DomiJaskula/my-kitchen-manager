@@ -20,7 +20,7 @@ class FridgeController extends Controller
      */
     public function create()
     {
-        return view('fridge.create');
+        return view('fridge.form');
     }
 
     /**
@@ -32,7 +32,6 @@ class FridgeController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'category' => ['required', 'string', 'max:255'],
             'quantity' => ['required', 'integer', 'min:1'],
-            'expiration_date' => ['required', 'date'],
         ]);
 
         FridgeItem::create($validated);
@@ -51,17 +50,25 @@ class FridgeController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(FridgeItem $fridgeItem)
     {
-        //
+        return view('fridge.form', compact('fridgeItem'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, FridgeItem $fridgeItem)
     {
-        //
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'category' => ['required', 'string', 'max:255'],
+            'quantity' => ['required', 'integer', 'min:1'],
+        ]);
+
+        $fridgeItem->update($validated);
+
+        return redirect()->route('fridge.index')->with('success', 'Fridge item updated.');
     }
 
     /**

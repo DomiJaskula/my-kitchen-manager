@@ -3,7 +3,6 @@
 namespace App\Livewire;
 
 use App\Models\FridgeItem;
-use Illuminate\Support\Carbon;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -13,14 +12,13 @@ class FridgeInventory extends Component
 
     public $search = '';
     public $category = '';
-    public $statusFilter = 'all';
     public $perPage = 12;
 
     protected $paginationTheme = 'tailwind';
 
     public function updating($property): void
     {
-        if (\in_array($property, ['search', 'category', 'statusFilter'])) {
+        if (\in_array($property, ['search', 'category'])) {
             $this->resetPage();
         }
     }
@@ -29,7 +27,6 @@ class FridgeInventory extends Component
     {
         $this->search = '';
         $this->category = '';
-        $this->statusFilter = 'all';
         $this->resetPage();
     }
 
@@ -60,8 +57,6 @@ class FridgeInventory extends Component
 
     public function render()
     {
-        $today = Carbon::today();
-        $expiringBy = $today->copy()->addDays(5);
         $query = FridgeItem::query();
 
         if ($this->search) {
@@ -72,25 +67,12 @@ class FridgeInventory extends Component
             $query->where('category', $this->category);
         }
 
-        $allItemCount = (clone $query)->count();
-        $expiringSoonQuery = (clone $query)
-            ->whereDate('expiration_date', '>=', $today->toDateString())
-            ->whereDate('expiration_date', '<=', $expiringBy->toDateString());
-        $expiringSoonCount = (clone $expiringSoonQuery)->count();
-
-        if ($this->statusFilter === 'expiring') {
-            $query->whereDate('expiration_date', '>=', $today->toDateString())
-                ->whereDate('expiration_date', '<=', $expiringBy->toDateString());
-        }
-
         return view('livewire.fridge-inventory', [
-            'fridgeItems' => $query->orderBy('expiration_date')->orderBy('id')->paginate($this->perPage),
+            'fridgeItems' => $query->orderBy('name')->orderBy('id')->paginate($this->perPage),
             'categoryCounts' => FridgeItem::query()
                 ->selectRaw('category, count(*) as total')
                 ->groupBy('category')
                 ->pluck('total', 'category'),
-            'allItemCount' => $allItemCount,
-            'expiringSoonCount' => $expiringSoonCount,
         ]);
     }
 }
