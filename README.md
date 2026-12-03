@@ -2,8 +2,6 @@
 
 My Kitchen tracks fridge inventory and helps find recipes based on ingredients on hand. Recipes can be searched, filtered, and rated, but the application does not track expiration dates or support meal scheduling.
 
-![My Kitchen Dashboard](docs/home-dashboard.png)
-
 ## Features
 
 ### Home Dashboard
@@ -12,6 +10,8 @@ My Kitchen tracks fridge inventory and helps find recipes based on ingredients o
 - Lists items with a quantity of two or less.
 - Suggests up to four recipes, ranked by the total quantity of matching ingredients in the fridge.
 - Provides shortcuts to add fridge items and recipes.
+
+![Home Dashboard](docs/home-dashboard.png)
 
 ### Fridge Inventory
 
