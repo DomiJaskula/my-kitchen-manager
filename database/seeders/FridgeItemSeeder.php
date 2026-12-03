@@ -13,7 +13,7 @@ class FridgeItemSeeder extends Seeder
     public function run(): void
     {
         $items = [
-            ['name' => 'Milk', 'category' => 'Dairy', 'quantity' => 1, 'expiration_date' => now()->addDays(7)->toDateString()],
+            ['name' => 'Milk', 'category' => 'Dairy', 'quantity' => 1, 'expiration_date' => now()->addDays(5)->toDateString()],
             ['name' => 'Eggs', 'category' => 'Dairy', 'quantity' => 12, 'expiration_date' => now()->addDays(21)->toDateString()],
             ['name' => 'Apples', 'category' => 'Fruit', 'quantity' => 6, 'expiration_date' => now()->addDays(14)->toDateString()],
             ['name' => 'Spinach', 'category' => 'Vegetables', 'quantity' => 1, 'expiration_date' => now()->addDays(4)->toDateString()],

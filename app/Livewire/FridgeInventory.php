@@ -13,13 +13,14 @@ class FridgeInventory extends Component
 
     public $search = '';
     public $category = '';
+    public $statusFilter = 'all';
     public $perPage = 12;
 
     protected $paginationTheme = 'tailwind';
 
     public function updating($property): void
     {
-        if (in_array($property, ['search', 'category'])) {
+        if (\in_array($property, ['search', 'category', 'statusFilter'])) {
             $this->resetPage();
         }
     }
@@ -28,10 +29,17 @@ class FridgeInventory extends Component
     {
         $this->search = '';
         $this->category = '';
+        $this->statusFilter = 'all';
         $this->resetPage();
     }
 
-    public function deleteItem(int $itemId): void
+    public function incrementItem(int $itemId): void
+    {
+        FridgeItem::findOrFail($itemId)->increment('quantity');
+        $this->resetPage();
+    }
+
+    public function decrementItem(int $itemId): void
     {
         $item = FridgeItem::findOrFail($itemId);
 
@@ -44,8 +52,16 @@ class FridgeInventory extends Component
         $this->resetPage();
     }
 
+    public function deleteItem(int $itemId): void
+    {
+        FridgeItem::findOrFail($itemId)->delete();
+        $this->resetPage();
+    }
+
     public function render()
     {
+        $today = Carbon::today();
+        $expiringBy = $today->copy()->addDays(5);
         $query = FridgeItem::query();
 
         if ($this->search) {
@@ -56,17 +72,25 @@ class FridgeInventory extends Component
             $query->where('category', $this->category);
         }
 
+        $allItemCount = (clone $query)->count();
+        $expiringSoonQuery = (clone $query)
+            ->whereDate('expiration_date', '>=', $today->toDateString())
+            ->whereDate('expiration_date', '<=', $expiringBy->toDateString());
+        $expiringSoonCount = (clone $expiringSoonQuery)->count();
+
+        if ($this->statusFilter === 'expiring') {
+            $query->whereDate('expiration_date', '>=', $today->toDateString())
+                ->whereDate('expiration_date', '<=', $expiringBy->toDateString());
+        }
+
         return view('livewire.fridge-inventory', [
-            'fridgeItems' => $query->orderBy('expiration_date')->paginate($this->perPage),
+            'fridgeItems' => $query->orderBy('expiration_date')->orderBy('id')->paginate($this->perPage),
             'categoryCounts' => FridgeItem::query()
                 ->selectRaw('category, count(*) as total')
                 ->groupBy('category')
                 ->pluck('total', 'category'),
-            'expiringItems' => FridgeItem::query()
-                ->whereDate('expiration_date', '<=', Carbon::today()->addDays(7))
-                ->orderBy('expiration_date')
-                ->limit(4)
-                ->get(),
+            'allItemCount' => $allItemCount,
+            'expiringSoonCount' => $expiringSoonCount,
         ]);
     }
 }
