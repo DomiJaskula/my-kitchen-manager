@@ -1,5 +1,5 @@
 <nav class="sticky top-0 z-30 h-14 border-b border-[#26334D] bg-[#131C31]">
-    <div class="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto flex h-full max-w-360 items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         <a href="{{ route('home') }}" class="shrink-0 text-sm font-semibold tracking-tight text-[#F8FAFC]">
             My Kitchen
         </a>

@@ -16,7 +16,7 @@ class FridgeInventory extends Component
 
     protected $paginationTheme = 'tailwind';
 
-    public function updating($property): void
+    public function updating(string $property): void
     {
         if (\in_array($property, ['search', 'category'])) {
             $this->resetPage();

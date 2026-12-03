@@ -44,7 +44,7 @@
                     </section>
                 @else
                     <div class="overflow-x-auto rounded-lg border border-[#2E3F5B] bg-[#1E293B]">
-                        <table class="w-full min-w-[680px] border-collapse text-left">
+                        <table class="w-full min-w-170 border-collapse text-left">
                             <thead>
                                 <tr class="border-b border-[#2E3F5B] bg-[#131C31] text-xs font-medium text-[#94A3B8]">
                                     <th scope="col" class="px-4 py-3 font-medium">Item</th>
