@@ -16,7 +16,6 @@ return new class extends Migration
             $table->string('name');
             $table->string('category');
             $table->integer('quantity');
-            $table->date('expiration_date');
             $table->timestamps();
         });
     }

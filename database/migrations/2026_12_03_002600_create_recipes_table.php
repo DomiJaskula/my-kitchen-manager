@@ -19,7 +19,7 @@ return new class extends Migration
             $table->unsignedSmallInteger('cook_time_minutes');
             $table->unsignedTinyInteger('servings');
             $table->string('difficulty');
-            $table->boolean('is_vegetarian')->default(false);
+            $table->string('recipe_type')->default('Other')->index();
             $table->unsignedTinyInteger('personal_rating')->nullable();
             $table->timestamps();
         });
