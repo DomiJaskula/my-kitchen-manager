@@ -15,14 +15,28 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $cook_time_minutes
  * @property int $servings
  * @property string $difficulty
- * @property bool $is_vegetarian
+ * @property string $recipe_type
  * @property int|null $personal_rating
  * @property-read int $fridge_match_count
+ * @property-read int $fridge_quantity_score
  * @property-read int $total_minutes
+ * @property-read array<int, array{name: string, quantity: int}> $fridge_matches
  * @property-read array<int, string> $matching_ingredients
  */
 class Recipe extends Model
 {
+    public const TYPES = [
+        'Chicken',
+        'Beef',
+        'Pork',
+        'Turkey',
+        'Lamb',
+        'Fish & seafood',
+        'Vegetarian',
+        'Vegan',
+        'Other',
+    ];
+
     protected $fillable = [
         'name',
         'description',
@@ -33,7 +47,7 @@ class Recipe extends Model
         'cook_time_minutes',
         'servings',
         'difficulty',
-        'is_vegetarian',
+        'recipe_type',
         'personal_rating',
     ];
 
@@ -42,7 +56,6 @@ class Recipe extends Model
         return [
             'ingredients' => 'array',
             'keywords' => 'array',
-            'is_vegetarian' => 'boolean',
             'personal_rating' => 'integer',
         ];
     }

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Recipe;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class RecipeController extends Controller
@@ -21,7 +22,7 @@ class RecipeController extends Controller
      */
     public function create()
     {
-        return view('recipes.create');
+        return view('recipes.form');
     }
 
     /**
@@ -39,7 +40,7 @@ class RecipeController extends Controller
             'cook_time_minutes' => ['required', 'integer', 'min:0', 'max:1440'],
             'servings' => ['required', 'integer', 'min:1', 'max:30'],
             'difficulty' => ['required', 'in:Easy,Medium,Advanced'],
-            'is_vegetarian' => ['sometimes', 'boolean'],
+            'recipe_type' => ['required', 'string', Rule::in(Recipe::TYPES)],
         ]);
 
         $ingredients = $this->parseList($validated['ingredients']);
@@ -54,7 +55,6 @@ class RecipeController extends Controller
             ...$validated,
             'ingredients' => $ingredients,
             'keywords' => $this->parseList($validated['keywords'] ?? ''),
-            'is_vegetarian' => $validated['is_vegetarian'] ?? false,
         ]);
 
         return redirect()
@@ -84,25 +84,54 @@ class RecipeController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Recipe $recipe)
     {
-        //
+        return view('recipes.show', compact('recipe'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Recipe $recipe)
     {
-        //
+        return view('recipes.form', compact('recipe'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Recipe $recipe)
     {
-        //
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255', 'unique:recipes,name,'.$recipe->id],
+            'description' => ['required', 'string', 'max:2000'],
+            'category' => ['required', 'string', 'max:80'],
+            'ingredients' => ['required', 'string', 'max:3000'],
+            'keywords' => ['nullable', 'string', 'max:1000'],
+            'prep_time_minutes' => ['required', 'integer', 'min:0', 'max:1440'],
+            'cook_time_minutes' => ['required', 'integer', 'min:0', 'max:1440'],
+            'servings' => ['required', 'integer', 'min:1', 'max:30'],
+            'difficulty' => ['required', 'in:Easy,Medium,Advanced'],
+            'recipe_type' => ['required', 'string', Rule::in(Recipe::TYPES)],
+        ]);
+
+        $ingredients = $this->parseList($validated['ingredients']);
+
+        if ($ingredients === []) {
+            throw ValidationException::withMessages([
+                'ingredients' => 'Add at least one ingredient.',
+            ]);
+        }
+
+        $recipe->update([
+            ...$validated,
+            'ingredients' => $ingredients,
+            'keywords' => $this->parseList($validated['keywords'] ?? ''),
+        ]);
+
+        return redirect()
+            ->route('recipes.index')
+            ->with('success', 'Recipe updated.');
     }
 
     /**

@@ -20,9 +20,9 @@ class RecipeDashboard extends Component
 
     public string $ratingFilter = '';
 
-    public string $sortBy = 'recommended';
+    public string $recipeType = '';
 
-    public bool $vegetarianOnly = false;
+    public string $sortBy = 'recommended';
 
     public bool $useMyFridge = false;
 
@@ -34,7 +34,7 @@ class RecipeDashboard extends Component
             'difficulty',
             'maximumTime',
             'ratingFilter',
-            'vegetarianOnly',
+            'recipeType',
             'useMyFridge',
         ]);
 
@@ -86,12 +86,12 @@ class RecipeDashboard extends Component
             $query->where('difficulty', $this->difficulty);
         }
 
-        if (\in_array($this->maximumTime, ['15', '30', '45', '60'], true)) {
-            $query->whereRaw('(prep_time_minutes + cook_time_minutes) <= ?', [(int) $this->maximumTime]);
+        if (\in_array($this->recipeType, Recipe::TYPES, true)) {
+            $query->where('recipe_type', $this->recipeType);
         }
 
-        if ($this->vegetarianOnly) {
-            $query->where('is_vegetarian', true);
+        if (\in_array($this->maximumTime, ['15', '30', '45', '60'], true)) {
+            $query->whereRaw('(prep_time_minutes + cook_time_minutes) <= ?', [(int) $this->maximumTime]);
         }
 
         match ($this->ratingFilter) {
@@ -138,6 +138,7 @@ class RecipeDashboard extends Component
                 ->orderBy('category')
                 ->get(),
             'totalRecipes' => Recipe::count(),
+            'recipeTypes' => Recipe::TYPES,
             'quickRecipes' => Recipe::query()
                 ->whereRaw('(prep_time_minutes + cook_time_minutes) <= 30')
                 ->count(),
