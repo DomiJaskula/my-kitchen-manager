@@ -18,6 +18,8 @@ Route::post('/fridge', [FridgeController::class, 'store'])->name('fridge.store')
 
 // Recipes
 Route::get('/recipes', [RecipeController::class, 'index'])->name('recipes.index');
+Route::get('/recipes/create', [RecipeController::class, 'create'])->name('recipes.create');
+Route::post('/recipes', [RecipeController::class, 'store'])->name('recipes.store');
 
 // Schedules
 Route::get('/schedules', [ScheduleController::class, 'index'])->name('schedules.index');
