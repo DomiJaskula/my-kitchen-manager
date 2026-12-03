@@ -20,7 +20,7 @@ class RecipeSeeder extends Seeder
                 'cook_time_minutes' => 12,
                 'servings' => 2,
                 'difficulty' => 'Easy',
-                'is_vegetarian' => true,
+                'recipe_type' => 'Vegetarian',
             ],
             [
                 'name' => 'Apple Cinnamon Oats',
@@ -32,7 +32,7 @@ class RecipeSeeder extends Seeder
                 'cook_time_minutes' => 8,
                 'servings' => 1,
                 'difficulty' => 'Easy',
-                'is_vegetarian' => true,
+                'recipe_type' => 'Vegetarian',
             ],
             [
                 'name' => 'Garden Omelette',
@@ -44,7 +44,7 @@ class RecipeSeeder extends Seeder
                 'cook_time_minutes' => 8,
                 'servings' => 1,
                 'difficulty' => 'Easy',
-                'is_vegetarian' => true,
+                'recipe_type' => 'Vegetarian',
             ],
             [
                 'name' => 'Chicken and Rice Bowl',
@@ -56,7 +56,7 @@ class RecipeSeeder extends Seeder
                 'cook_time_minutes' => 25,
                 'servings' => 2,
                 'difficulty' => 'Easy',
-                'is_vegetarian' => false,
+                'recipe_type' => 'Chicken',
             ],
             [
                 'name' => 'Spinach Ricotta Toast',
@@ -68,7 +68,7 @@ class RecipeSeeder extends Seeder
                 'cook_time_minutes' => 8,
                 'servings' => 2,
                 'difficulty' => 'Easy',
-                'is_vegetarian' => true,
+                'recipe_type' => 'Vegetarian',
             ],
             [
                 'name' => 'Tomato Basil Pasta',
@@ -80,7 +80,7 @@ class RecipeSeeder extends Seeder
                 'cook_time_minutes' => 15,
                 'servings' => 2,
                 'difficulty' => 'Easy',
-                'is_vegetarian' => true,
+                'recipe_type' => 'Vegetarian',
             ],
             [
                 'name' => 'Crispy Chicken Sandwich',
@@ -92,7 +92,7 @@ class RecipeSeeder extends Seeder
                 'cook_time_minutes' => 18,
                 'servings' => 2,
                 'difficulty' => 'Medium',
-                'is_vegetarian' => false,
+                'recipe_type' => 'Chicken',
             ],
             [
                 'name' => 'Hearty Lentil Soup',
@@ -104,7 +104,7 @@ class RecipeSeeder extends Seeder
                 'cook_time_minutes' => 35,
                 'servings' => 4,
                 'difficulty' => 'Easy',
-                'is_vegetarian' => true,
+                'recipe_type' => 'Vegan',
             ],
         ];
 

@@ -13,12 +13,12 @@ class FridgeItemSeeder extends Seeder
     public function run(): void
     {
         $items = [
-            ['name' => 'Milk', 'category' => 'Dairy', 'quantity' => 1, 'expiration_date' => now()->addDays(5)->toDateString()],
-            ['name' => 'Eggs', 'category' => 'Dairy', 'quantity' => 12, 'expiration_date' => now()->addDays(21)->toDateString()],
-            ['name' => 'Apples', 'category' => 'Fruit', 'quantity' => 6, 'expiration_date' => now()->addDays(14)->toDateString()],
-            ['name' => 'Spinach', 'category' => 'Vegetables', 'quantity' => 1, 'expiration_date' => now()->addDays(4)->toDateString()],
-            ['name' => 'Chicken breast', 'category' => 'Meat', 'quantity' => 2, 'expiration_date' => now()->addDays(3)->toDateString()],
-            ['name' => 'Bread', 'category' => 'Bakery', 'quantity' => 1, 'expiration_date' => now()->addDays(5)->toDateString()],
+            ['name' => 'Milk', 'category' => 'Dairy', 'quantity' => 1],
+            ['name' => 'Eggs', 'category' => 'Dairy', 'quantity' => 12],
+            ['name' => 'Apples', 'category' => 'Fruit', 'quantity' => 6],
+            ['name' => 'Spinach', 'category' => 'Vegetables', 'quantity' => 1],
+            ['name' => 'Chicken breast', 'category' => 'Meat', 'quantity' => 2],
+            ['name' => 'Bread', 'category' => 'Bakery', 'quantity' => 1],
         ];
 
         foreach ($items as $item) {
