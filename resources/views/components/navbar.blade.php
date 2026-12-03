@@ -8,7 +8,7 @@
             <x-navlink href="{{ route('home') }}" :active="request()->routeIs('home')">Home</x-navlink>
             <x-navlink href="{{ route('fridge.index') }}" :active="request()->routeIs('fridge.*')">My fridge</x-navlink>
             <x-navlink href="{{ route('recipes.index') }}" :active="request()->routeIs('recipes.*')">Recipes</x-navlink>
-            <x-navlink href="{{ route('schedules.index') }}" :active="request()->routeIs('schedules.*')">Schedule</x-navlink>
+            <x-navlink href="{{ route('schedules.index') }}" :active="request()->routeIs('schedules.*')">Meal plan</x-navlink>
         </div>
     </div>
 </nav>

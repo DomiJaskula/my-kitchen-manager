@@ -1,3 +1,3 @@
-<x-layout title="Schedule">
+<x-layout title="Meal plan">
 
 </x-layout>

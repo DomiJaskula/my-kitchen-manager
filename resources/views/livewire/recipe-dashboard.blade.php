@@ -23,9 +23,14 @@
                 <input type="checkbox" wire:model.live="useMyFridge" class="mt-0.5 rounded border-[#2E3F5B] bg-[#1E293B] text-sky-500 focus:ring-sky-400/50">
                 <span><span class="block text-sm text-[#F8FAFC]">Use my fridge</span><span class="mt-1 block text-xs text-[#94A3B8]">Show recipes with ingredients you have</span></span>
             </label>
-            <label class="flex cursor-pointer items-start gap-3 rounded-md border border-[#2E3F5B] bg-[#1E293B] p-3 transition hover:bg-[#273549]">
-                <input type="checkbox" wire:model.live="vegetarianOnly" class="mt-0.5 rounded border-[#2E3F5B] bg-[#1E293B] text-sky-500 focus:ring-sky-400/50">
-                <span><span class="block text-sm text-[#F8FAFC]">Vegetarian</span><span class="mt-1 block text-xs text-[#94A3B8]">Plant-based meal ideas</span></span>
+            <label class="block">
+                <span class="mb-2 block text-xs text-[#94A3B8]">Recipe type</span>
+                <select wire:model.live="recipeType" class="w-full rounded-md border border-[#2E3F5B] bg-[#1E293B] px-3 py-2 text-sm text-[#F8FAFC] outline-none focus:border-sky-500/50">
+                    <option value="">Any type</option>
+                    @foreach ($recipeTypes as $type)
+                        <option value="{{ $type }}">{{ $type }}</option>
+                    @endforeach
+                </select>
             </label>
         </section>
 
@@ -126,11 +131,14 @@
                                 <div class="flex items-start justify-between gap-3">
                                     <div>
                                         <p class="text-xs text-[#94A3B8]">{{ $recipe->category }}</p>
-                                        <h2 class="mt-1 text-base font-medium text-[#F8FAFC]">{{ $recipe->name }}</h2>
+                                        <h2 class="mt-1 text-base font-medium text-[#F8FAFC]">
+                                            <a href="{{ route('recipes.show', $recipe) }}" class="transition hover:text-sky-300 focus-visible:underline">{{ $recipe->name }}</a>
+                                        </h2>
                                     </div>
-                                    @if ($recipe->is_vegetarian)
-                                        <span class="shrink-0 rounded-md border border-emerald-500/25 bg-emerald-500/15 px-2 py-1 text-xs text-emerald-300">Vegetarian</span>
-                                    @endif
+                                    <div class="flex shrink-0 items-center gap-2">
+                                        <a href="{{ route('recipes.edit', $recipe) }}" class="rounded-md px-2 py-1 text-xs text-[#CBD5E1] transition hover:bg-[#273549] hover:text-[#F8FAFC]">Edit</a>
+                                        <span class="rounded-md border px-2 py-1 text-xs {{ in_array($recipe->recipe_type, ['Vegetarian', 'Vegan'], true) ? 'border-emerald-500/25 bg-emerald-500/15 text-emerald-300' : 'border-sky-500/30 bg-sky-500/15 text-sky-300' }}">{{ $recipe->recipe_type }}</span>
+                                    </div>
                                 </div>
 
                                 <p class="mt-2 min-h-10 text-sm leading-5 text-[#CBD5E1]">{{ $recipe->description }}</p>
@@ -179,6 +187,7 @@
                                         @endif
                                     </div>
                                 </div>
+
                             </article>
                         @endforeach
                     </div>
