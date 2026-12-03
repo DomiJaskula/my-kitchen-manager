@@ -3,7 +3,6 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FridgeController;
 use App\Http\Controllers\RecipeController;
-use App\Http\Controllers\ScheduleController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -25,6 +24,3 @@ Route::get('/recipes/{recipe}', [RecipeController::class, 'show'])->name('recipe
 Route::get('/recipes/{recipe}/edit', [RecipeController::class, 'edit'])->name('recipes.edit');
 Route::post('/recipes', [RecipeController::class, 'store'])->name('recipes.store');
 Route::put('/recipes/{recipe}', [RecipeController::class, 'update'])->name('recipes.update');
-
-// Schedules
-Route::get('/schedules', [ScheduleController::class, 'index'])->name('schedules.index');

@@ -8,7 +8,6 @@
             <div class="flex flex-wrap gap-2">
                 <a href="{{ route('fridge.create') }}" class="rounded-md bg-[#0284C7] px-3 py-2 text-sm font-medium text-[#F8FAFC] transition hover:bg-[#0369A1]">Add item</a>
                 <a href="{{ route('recipes.create') }}" class="rounded-md border border-[#2E3F5B] bg-[#1E293B] px-3 py-2 text-sm font-medium text-[#CBD5E1] transition hover:bg-[#273549] hover:text-[#F8FAFC]">Add recipe</a>
-                <a href="{{ route('schedules.index') }}" class="rounded-md border border-[#2E3F5B] bg-[#1E293B] px-3 py-2 text-sm font-medium text-[#CBD5E1] transition hover:bg-[#273549] hover:text-[#F8FAFC]">Meal plan</a>
             </div>
         </header>
 
